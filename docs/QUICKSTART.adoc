@@ -9,18 +9,20 @@ Get up and running in 60 seconds.
 
 * Git 2.40+
 * just (command runner)
-* Your language toolchain (see Justfile for details)
+* Chapel 2.10 (`just build` refuses any other version) and the tree-sitter CLI;
+  see link:../README.adoc[README.adoc] §Building
 
-== From Template (New Project)
+== Build and test
 
 [source,bash]
 ----
-git clone https://github.com/hyperpolymath/rsr-template-repo my-project
-cd my-project
-rm -rf .git && git init -b main
-just repo-init       # interactive placeholder replacement
+git clone https://github.com/metadatastician/odraz.git
+cd odraz
+just build           # chpl --fast bootstrap/ziz0.chpl -o ziz0
+just test            # grammar + examples-check + ascii-check
 ----
 
 == Project Structure
 
-See README.adoc in the root for the Dual-Track architecture summary.
+See the Routing table in link:../README.adoc[README.adoc] for where the design,
+grammar, bootstrap interpreter and examples live.

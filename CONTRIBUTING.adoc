@@ -1,31 +1,25 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // SPDX-FileCopyrightText: Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
-= Contributing — rsr-template-repo
+= Contributing — odraz
 :toc: left
 
-Contributors work on the *spine*: the template every RSR repo is minted
-from. Changes here propagate to the whole estate at mint time, so the bar
-is the estate's bar.
+This guide covers contributions to the Odraz language: its design, the
+tree-sitter grammar, the Chapel bootstrap interpreter and the examples.
 
 == Local-dev setup
 
 [source,bash]
 ----
 # Clone the repository
-git clone https://github.com/hyperpolymath/rsr-template-repo.git
-cd rsr-template-repo
+git clone https://github.com/metadatastician/odraz.git
+cd odraz
 
-# Using Guix (recommended for reproducibility)
-guix shell -D -f build/guix.scm
-
-# Or using toolbox/distrobox
-toolbox create rsr-template-repo-dev
-toolbox enter rsr-template-repo-dev
-# Install dependencies manually
+# Put just, Chapel 2.10 and the tree-sitter CLI on PATH
+# (README.adoc §Building; build/guix.scm provides only bash and coreutils)
 
 # Verify setup
-just check   # or: cargo check / mix compile / etc.
-just test    # Run test suite
+just build   # needs Chapel 2.10 on PATH (see README.adoc §Building)
+just test    # grammar corpus + examples-check + ascii-check (needs tree-sitter CLI)
 ----
 
 == Repository structure
@@ -34,11 +28,6 @@ The authoritative map is *generated* from the tree and checked in CI, so
 it cannot drift:
 link:docs/architecture/REPOSITORY-MAP.adoc[docs/architecture/REPOSITORY-MAP.adoc].
 Regenerate it with `just repo-map`.
-
-A hand-written tree used to live here. It described `lib/`, `extensions/`,
-`plugins/` and `spec/` directories that this repository has never
-contained, which is precisely why the map is now generated rather than
-typed.
 
 == How to contribute
 
@@ -78,12 +67,8 @@ and include:
 
 === Your first contribution
 
-Look for issues labelled:
-
-* https://github.com/hyperpolymath/rsr-template-repo/labels/good%20first%20issue[`good first issue`] — Simple Perimeter 3 tasks
-* https://github.com/hyperpolymath/rsr-template-repo/labels/help%20wanted[`help wanted`] — Community help needed
-* https://github.com/hyperpolymath/rsr-template-repo/labels/documentation[`documentation`] — Docs improvements
-* https://github.com/hyperpolymath/rsr-template-repo/labels/perimeter-3[`perimeter-3`] — Community sandbox scope
+Browse the link:https://github.com/metadatastician/odraz/issues[Odraz issue tracker]
+for a first contribution.
 
 == Development workflow
 
